@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kegiatan SDN 11 Simpang Pematang</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fffde7, #fce4ec, #e3f2fd, #e8f5e9);
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #6a5acd;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+    .collage {
+      width: 600px;
+      height: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-areas:
+        "a a b"
+        "c d d"
+        "e f g";
+      gap: 8px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #f8f8f8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      flex: 1;
+      border-radius: 10px 10px 0 0;
+    }
+    .caption {
+      font-size: 12px;
+      background: rgba(255,255,255,0.7);
+      padding: 4px;
+      border-radius: 0 0 10px 10px;
+    }
+    input[type=file] {
+      margin: 15px 0;
+    }
+    input[type=text] {
+      width: 90%;
+      margin: 5px 0;
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 12px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #6a5acd;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #836fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kegiatan SDN 11 Simpang Pematang</h1>
+  <input type="file" id="fileInput" multiple accept="image/*" />
+  <div class="collage" id="collage">
+    <div class="photo" style="grid-area: a"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+    <div class="photo" style="grid-area: b"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+    <div class="photo" style="grid-area: c"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+    <div class="photo" style="grid-area: d"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+    <div class="photo" style="grid-area: e"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+    <div class="photo" style="grid-area: f"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+    <div class="photo" style="grid-area: g"><div class="caption"><input type="text" placeholder="Tulis keterangan..."></div></div>
+  </div>
+  <button id="downloadBtn">Unduh Kolase</button>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const photoDivs = document.querySelectorAll('.photo');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    fileInput.addEventListener('change', e => {
+      const files = Array.from(e.target.files).slice(0, 7);
+      files.forEach((file, i) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          let existingImg = photoDivs[i].querySelector('img');
+          if (existingImg) existingImg.remove();
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          photoDivs[i].insertBefore(img, photoDivs[i].firstChild);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      // Hide input fields for download
+      document.querySelectorAll('.caption input').forEach(input => {
+        const span = document.createElement('div');
+        span.textContent = input.value;
+        span.style.fontSize = '12px';
+        span.style.fontWeight = 'bold';
+        span.style.padding = '4px';
+        span.style.textAlign = 'center';
+        span.style.color = '#333';
+        input.replaceWith(span);
+      });
+      html2canvas(document.querySelector(".collage")).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'kolase-sdn11.png';
+        link.href = canvas.toDataURL();
+        link.click();
+        location.reload(); // refresh untuk kembalikan input teks
+      });
+    });
+
+    // load html2canvas dynamically
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
